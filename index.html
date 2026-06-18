@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumina Sensory | Gói Ghém Hương Thơm, Lưu Giữ Thanh Âm</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Sử dụng Lora cho tiêu đề và Inter cho nội dung đọc -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Lora', 'serif'],
+                    },
+                    colors: {
+                        brand: {
+                            beige: '#FAF7F2', // Màu nền ấm áp
+                            wood: '#4A3B32',  // Màu chữ chính (Nâu gỗ)
+                            accent: '#D37D53', // Màu nhấn (Cam đất - Terracotta)
+                            leaf: '#708871',   // Xanh thảo mộc
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom scrollbar cho đẹp */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #FAF7F2; }
+        ::-webkit-scrollbar-thumb { background: #D37D53; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #b86943; }
+        
+        .glass-nav {
+            background: rgba(250, 247, 242, 0.9);
+            backdrop-filter: blur(10px);
+        }
+
+        /* Carousel transitions */
+        .carousel-slide {
+            transition: transform 0.5s ease-in-out;
+        }
+    </style>
+</head>
+<body class="font-sans text-brand-wood bg-brand-beige selection:bg-brand-accent selection:text-white antialiased">
+
+    <!-- 1. Navigation Bar -->
+    <nav class="fixed w-full z-40 glass-nav border-b border-brand-wood/10 transition-all duration-300 shadow-none">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo Lumina Sensory -->
+                <div class="flex-shrink-0 flex items-center cursor-pointer" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+                    <span class="font-serif text-xl sm:text-2xl font-semibold tracking-wide text-brand-wood">
+                        Lumina Sensory<span class="text-brand-accent">.</span>
+                    </span>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#story" class="text-brand-wood/80 hover:text-brand-accent transition-colors duration-200 text-sm font-medium">Về Lumina</a>
+                    <a href="#collection" class="text-brand-wood/80 hover:text-brand-accent transition-colors duration-200 text-sm font-medium">Bộ sưu tập & Bảng giá</a>
+                    <a href="#how-it-works" class="text-brand-wood/80 hover:text-brand-accent transition-colors duration-200 text-sm font-medium">Cách hoạt động</a>
+                    <a href="#testimonials" class="text-brand-wood/80 hover:text-brand-accent transition-colors duration-200 text-sm font-medium">Cảm nhận</a>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-brand-wood hover:text-brand-accent focus:outline-none p-2">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Panel -->
+        <div id="mobile-menu" class="hidden md:hidden bg-brand-beige border-b border-brand-wood/10 absolute w-full shadow-lg">
+            <div class="px-4 pt-2 pb-6 space-y-2 flex flex-col items-center">
+                <a href="#story" class="block px-3 py-2 text-brand-wood hover:text-brand-accent font-medium mobile-link">Về Lumina</a>
+                <a href="#collection" class="block px-3 py-2 text-brand-wood hover:text-brand-accent font-medium mobile-link">Bộ sưu tập & Giá</a>
+                <a href="#how-it-works" class="block px-3 py-2 text-brand-wood hover:text-brand-accent font-medium mobile-link">Cách hoạt động</a>
+                <a href="#testimonials" class="block px-3 py-2 text-brand-wood hover:text-brand-accent font-medium mobile-link">Cảm nhận</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 2. Hero Section -->
+    <section class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="lg:grid lg:grid-cols-12 lg:gap-8 items-center">
+                <!-- Text Content -->
+                <div class="sm:text-center md:max-w-2xl md:mx-auto lg:col-span-6 lg:text-left">
+                    <div class="inline-flex items-center px-3 py-1 rounded-full bg-brand-leaf/10 text-brand-leaf text-xs font-semibold tracking-wide uppercase mb-6">
+                        <span class="w-2 h-2 rounded-full bg-brand-leaf mr-2"></span>
+                        Dự án Trải nghiệm Khởi nghiệp
+                    </div>
+                    <h1 class="font-serif text-4xl tracking-tight font-bold text-brand-wood sm:text-5xl md:text-6xl lg:leading-[1.1]">
+                        Gói ghém hương thơm,<br>
+                        <span class="text-brand-accent italic">lưu giữ thanh âm.</span>
+                    </h1>
+                    <p class="mt-6 text-base text-brand-wood/80 sm:text-lg md:text-xl leading-relaxed">
+                        Sự giao thoa giữa mùi hương chữa lành từ tinh dầu thiên nhiên và chiếc thiệp cassette mang giọng nói độc bản của riêng bạn. Một món quà đong đầy cảm xúc.
+                    </p>
+                    <div class="mt-8 sm:max-w-lg sm:mx-auto sm:text-center lg:text-left lg:mx-0">
+                        <a href="#collection" class="inline-flex items-center justify-center px-8 py-3.5 border border-transparent text-base font-medium rounded-full text-white bg-brand-wood hover:bg-black shadow-lg hover:shadow-xl transform hover:-translate-y-1">
+                            Xem Bảng Giá Sản Phẩm
+                            <svg class="ml-2 -mr-1 w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Hero Image Carousel -->
+                <div class="mt-12 relative sm:max-w-lg sm:mx-auto lg:mt-0 lg:max-w-none lg:mx-0 lg:col-span-6 lg:flex lg:items-center">
+                    <div class="relative mx-auto w-full rounded-2xl shadow-2xl lg:max-w-md overflow-hidden aspect-[4/5] bg-white border border-brand-wood/5">
+                        <div id="hero-carousel" class="flex carousel-slide w-[400%] h-full">
+                            <!-- Slide 1 -->
+                            <div class="w-1/4 h-full">
+                                <img id="hero-img-1" class="w-full h-full object-cover" src="https://drive.google.com/thumbnail?id=1I6Qac0hkoBRCF8TrIMY8Cxn7muqE_w7j&sz=w1200" alt="Lumina Sensory Slide 1">
+                            </div>
+                            <!-- Slide 2 -->
+                            <div class="w-1/4 h-full">
+                                <img id="hero-img-2" class="w-full h-full object-cover" src="https://drive.google.com/thumbnail?id=1YxiYFhcXKuj_rA8TGp3WT0g81woRqeLU&sz=w1200" alt="Lumina Sensory Slide 2">
+                            </div>
+                            <!-- Slide 3 -->
+                            <div class="w-1/4 h-full">
+                                <img id="hero-img-3" class="w-full h-full object-cover" src="https://drive.google.com/thumbnail?id=1UoGbsm1iGvIwS-GocvYja8e83fmg59M9&sz=w1200" alt="Lumina Sensory Slide 3">
+                            </div>
+                            <!-- Slide 4 -->
+                            <div class="w-1/4 h-full">
+                                <img id="hero-img-4" class="w-full h-full object-cover" src="https://drive.google.com/thumbnail?id=1ovSlRNUbQk-_RxYCEjlERVyRL4si06sY&sz=w1200" alt="Lumina Sensory Slide 4">
+                            </div>
+                        </div>
+                        
+                        <!-- Carousel Buttons -->
+                        <button id="hero-prev" class="absolute left-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/80 hover:bg-white text-brand-wood flex items-center justify-center shadow-md transition-all">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"></path></svg>
+                        </button>
+                        <button id="hero-next" class="absolute right-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/80 hover:bg-white text-brand-wood flex items-center justify-center shadow-md transition-all">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path></svg>
+                        </button>
+
+                        <!-- Carousel Indicators -->
+                        <div class="absolute bottom-4 inset-x-0 flex justify-center space-x-1.5">
+                            <span class="hero-dot h-1.5 rounded-full cursor-pointer transition-all bg-brand-accent w-3" onclick="goToHeroSlide(0)"></span>
+                            <span class="hero-dot h-1.5 rounded-full cursor-pointer transition-all bg-white/50 w-1.5" onclick="goToHeroSlide(1)"></span>
+                            <span class="hero-dot h-1.5 rounded-full cursor-pointer transition-all bg-white/50 w-1.5" onclick="goToHeroSlide(2)"></span>
+                            <span class="hero-dot h-1.5 rounded-full cursor-pointer transition-all bg-white/50 w-1.5" onclick="goToHeroSlide(3)"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Story Section -->
+    <section id="story" class="py-20 bg-white border-y border-brand-wood/5 scroll-mt-20">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <svg class="w-10 h-10 mx-auto text-brand-accent/50 mb-6" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"></path>
+            </svg>
+            <h2 class="font-serif text-3xl font-medium text-brand-wood mb-6">Chữa lành bằng thanh âm và hương sắc</h2>
+            <p class="text-lg text-brand-wood/70 leading-relaxed font-light">
+                Có những lời nói nếu không cất lên sẽ bay đi mất, có những ký ức nếu không lưu giữ sẽ phai nhòa theo thời gian. Lumina Sensory ra đời với sứ mệnh mang đến một không gian chữa lành trọn vẹn. Chúng mình kết hợp hương thơm dịu mát của tinh dầu thiên nhiên cùng chiếc thiệp cassette ghi âm độc bản, giúp bạn gói ghém tâm tư để gửi tới người thương, hoặc đơn giản là một cái ôm vỗ về cho chính bản thân mình.
+            </p>
+            <div class="mt-8 w-16 h-[1px] bg-brand-accent mx-auto"></div>
+        </div>
+    </section>
+
+    <!-- 4. Bộ Sưu Tập & Bảng Giá -->
+    <section id="collection" class="py-24 relative scroll-mt-20">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="font-serif text-3xl md:text-4xl font-bold text-brand-wood">Bộ Sưu Tập Của Lumina</h2>
+                <p class="mt-4 text-brand-wood/70 max-w-2xl mx-auto">Lựa chọn mảnh ghép cảm xúc phù hợp nhất với bạn.</p>
+            </div>
+
+            <!-- 4.1 Khám phá Mùi Hương -->
+            <div class="mb-20">
+                <h3 class="text-xl font-medium text-brand-wood mb-8 flex items-center justify-center">
+                    <span class="w-8 h-[1px] bg-brand-wood/30 mr-4"></span>
+                    1. Chọn Mùi Hương Tinh Dầu
+                    <span class="w-8 h-[1px] bg-brand-wood/30 ml-4"></span>
+                </h3>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                    <!-- Scent Card 1 -->
+                    <div class="group text-center">
+                        <div class="aspect-square rounded-full overflow-hidden mb-4 border-4 border-white shadow-md mx-auto w-4/5">
+                            <img id="scent-img-1" src="https://tse3.mm.bing.net/th/id/OIP.w7ph8HRdI4pi-2_utOHNpQHaGU?r=0&cb=thfvnextfalcon2&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Hương táo" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        </div>
+                        <h4 class="font-semibold text-brand-wood">Hương táo</h4>
+                        <p class="text-xs text-brand-wood/60 mt-1">Tươi mát</p>
+                    </div>
+                    <!-- Scent Card 2 -->
+                    <div class="group text-center">
+                        <div class="aspect-square rounded-full overflow-hidden mb-4 border-4 border-white shadow-md mx-auto w-4/5">
+                            <img id="scent-img-2" src="https://media.istockphoto.com/id/185284489/vi/anh/cam.jpg?b=1&s=612x612&w=0&k=20&c=gEhpw9fEjufQadiu9LuUE4tnjD7zajA76sSBjfOXCFQ=" alt="Hương cam" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        </div>
+                        <h4 class="font-semibold text-brand-wood">Hương cam</h4>
+                        <p class="text-xs text-brand-wood/60 mt-1">Thư giãn</p>
+                    </div>
+                    <!-- Scent Card 3 -->
+                    <div class="group text-center">
+                        <div class="aspect-square rounded-full overflow-hidden mb-4 border-4 border-white shadow-md mx-auto w-4/5">
+                            <img id="scent-img-3" src="https://minhtuanmobile.com/uploads/blog/hinh-nen-iphone-14-hoa-nhai-thu-hut-nhung-dieu-tot-dep-230418103144.jpg" alt="Hương nhài" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        </div>
+                        <h4 class="font-semibold text-brand-wood">Hương nhài</h4>
+                        <p class="text-xs text-brand-wood/60 mt-1">Thanh lịch</p>
+                    </div>
+                    <!-- Scent Card 4 -->
+                    <div class="group text-center">
+                        <div class="aspect-square rounded-full overflow-hidden mb-4 border-4 border-white shadow-md mx-auto w-4/5">
+                            <img id="scent-img-4" src="https://tse3.mm.bing.net/th/id/OIP.4s37Qsu9nk0X2HbgE8I8sgHaEK?r=0&cb=thfvnextfalcon2&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Hương đào" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        </div>
+                        <h4 class="font-semibold text-brand-wood">Hương đào</h4>
+                        <p class="text-xs text-brand-wood/60 mt-1">Ấm áp</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4.2 Chọn màu thiệp -->
+            <div class="mb-20">
+                <h3 class="text-xl font-medium text-brand-wood mb-8 flex items-center justify-center">
+                    <span class="w-8 h-[1px] bg-brand-wood/30 mr-4"></span>
+                    2. Chọn Sắc Màu Ký Ức (Màu Thiệp)
+                    <span class="w-8 h-[1px] bg-brand-wood/30 ml-4"></span>
+                </h3>
+                <div class="grid sm:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                    <!-- Cassette 1 - Màu trắng -->
+                    <div class="bg-white rounded-2xl shadow-md border border-brand-wood/5 overflow-hidden hover:shadow-lg transition-all duration-300">
+                        <div class="aspect-[16/10] bg-[#eaddcf] overflow-hidden">
+                            <img id="tape-img-1" src="https://ae01.alicdn.com/kf/S4da3d50d62ee4ee997ae7fdebf795620R.jpg" alt="Thiệp Màu trắng" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="p-6 text-center">
+                            <h4 class="font-serif text-lg font-bold text-brand-wood">Màu trắng</h4>
+                            <p class="text-sm text-brand-wood/70 mt-1">Gợi nhắc sự mộc mạc, hoài niệm và sâu lắng</p>
+                        </div>
+                    </div>
+
+                    <!-- Cassette 2 - Trắng Tinh Khôi -->
+                    <div class="bg-white rounded-2xl shadow-md border border-brand-wood/5 overflow-hidden hover:shadow-lg transition-all duration-300">
+                        <div class="aspect-[16/10] bg-[#e3e7df] overflow-hidden">
+                            <img id="tape-img-2" src="https://drive.google.com/thumbnail?id=17chiA4QPge-aycLNJuI6RvVkuo3Ovu_H&sz=w1200" alt="Thiệp Cassette Trắng Sứ" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="p-6 text-center">
+                            <h4 class="font-serif text-lg font-bold text-brand-wood">Trắng Thanh Lịch (Elegant White)</h4>
+                            <p class="text-sm text-brand-wood/70 mt-1">Sự tinh tế, hiện đại, thích hợp cho những lời nhắn nhủ thuần khiết nhất.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4.3 Bảng giá sản phẩm chính -->
+            <div class="max-w-5xl mx-auto">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    
+                    <!-- Set Quà 1 -->
+                    <div class="bg-white rounded-3xl shadow-xl overflow-hidden border border-brand-wood/10 relative flex flex-col justify-between">
+                        <div class="p-8 relative">
+                            <div class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-brand-leaf/10 text-brand-leaf text-xs font-semibold tracking-wide uppercase mb-4">
+                                Set Quà Trải Nghiệm
+                            </div>
+                            <h3 class="font-serif text-2xl font-bold text-brand-wood mb-2">Set Quà Ấm Áp (Set 1)</h3>
+                            <p class="text-brand-wood/70 text-sm mb-6 font-light">Món quà mộc mạc, gói trọn hương thơm thiên nhiên.</p>
+                            
+                            <ul class="space-y-3.5 mb-8">
+                                <li class="flex items-start">
+                                    <svg class="h-5 w-5 text-brand-leaf mr-2.5 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                                    <span class="text-sm text-brand-wood">01 Nến thơm handmade từ 100% sáp đậu nành</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <svg class="h-5 w-5 text-brand-leaf mr-2.5 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                                    <span class="text-sm text-brand-wood">01 Hoa trang trí thủ công tinh tế</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <svg class="h-5 w-5 text-brand-leaf mr-2.5 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                                    <span class="text-sm text-brand-wood">01 Túi quà trong suốt hiện đại</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <svg class="h-5 w-5 text-brand-leaf mr-2.5 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                                    <span class="text-sm text-brand-wood">01 Thiệp hướng dẫn sử dụng chi tiết</span>
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <div class="p-8 pt-0 border-t border-brand-wood/5 bg-brand-beige/20 text-center">
+                            <div class="my-4">
+                                <span class="text-3xl font-bold text-brand-wood">200.000đ</span>
+                                <span class="text-xs text-brand-wood/60 block mt-1">/Trọn bộ sản phẩm đầy đủ</span>
+                            </div>
+                            <a href="https://www.facebook.com/share/1E1eN4rhkr/?mibextid=wwXIfr" target="_blank" class="w-full inline-flex justify-center items-center px-6 py-3.5 border border-transparent text-base font-medium rounded-full text-white bg-brand-wood hover:bg-black transition-colors shadow-md">
+                                Đặt Mua Set 1
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Set Quà 2 (Nổi bật) -->
+                    <div class="bg-white rounded-3xl shadow-xl overflow-hidden border-2 border-brand-accent relative flex flex-col justify-between transform md:-translate-y-2">
+                        <div class="absolute top-0 right-0 bg-brand-accent text-white text-xs font-bold px-4 py-1.5 rounded-bl-lg z-10">
+                            KHUYÊN DÙNG (BÁN CHẠY)
+                        </div>
+                        
+                        <div class="p-8 relative">
+                            <div class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-brand-accent/10 text-brand-accent text-xs font-semibold tracking-wide uppercase mb-4">
+                                Set Quà Ký Ức Độc Bản
+                            </div>
+                            <h3 class="font-serif text-2xl font-bold text-brand-wood mb-2">Set Quà Gói Ghém (Set 2)</h3>
+                            <p class="text-brand-wood/70 text-sm mb-6 font-light">Đầy đủ mảnh ghép cảm xúc từ âm thanh đến hương sắc.</p>
+                            
+                            <ul class="space-y-3.5 mb-8">
+                                <li class="flex items-start">
+                                    <svg class="h-5 w-5 text-brand-leaf mr-2.5 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                                    <span class="text-sm text-brand-wood font-medium">01 Nến thơm handmade từ 100% sáp đậu nành</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <svg class="h-5 w-5 text-brand-leaf mr-2.5 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                                    <span class="text-sm text-brand-wood">01 Hoa trang trí thủ công</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <svg class="h-5 w-5 text-brand-leaf mr-2.5 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                                    <span class="text-sm text-brand-wood">01 Hộp hoa trang trí thủ công sang trọng</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <svg class="h-5 w-5 text-brand-leaf mr-2.5 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                                    <span class="text-sm text-brand-wood">01 Túi quà trong suốt hiện đại</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <svg class="h-5 w-5 text-brand-leaf mr-2.5 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                                    <span class="text-sm text-brand-wood">01 Thiệp hướng dẫn sử dụng chi tiết</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <svg class="h-5 w-5 text-brand-accent mr-2.5 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                                    <span class="text-sm text-brand-accent font-semibold">01 Thiệp ghi âm cá nhân hóa độc bản</span>
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <div class="p-8 pt-0 border-t border-brand-accent/10 bg-brand-beige/30 text-center">
+                            <div class="my-4">
+                                <span class="text-3xl font-bold text-brand-accent">250.000đ</span>
+                                <span class="text-xs text-brand-wood/60 block mt-1">/Trọn bộ đầy đủ cảm xúc</span>
+                            </div>
+                            <a href="https://www.facebook.com/share/1E1eN4rhkr/?mibextid=wwXIfr" target="_blank" class="w-full inline-flex justify-center items-center px-6 py-3.5 border border-transparent text-base font-semibold rounded-full text-white bg-brand-accent hover:bg-[#b86943] transition-colors shadow-md">
+                                Đặt Mua Set 2
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. How It Works -->
+    <section id="how-it-works" class="py-20 bg-[#FDFBF7] scroll-mt-20">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="font-serif text-3xl md:text-4xl font-bold text-brand-wood">3 Bước Trải Nghiệm Cảm Xúc</h2>
+                <p class="mt-4 text-brand-wood/70">Quy trình đơn giản để tạo nên món quà độc bản.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-10 relative">
+                <!-- Đường nối giữa các bước -->
+                <div class="hidden md:block absolute top-12 left-[16%] right-[16%] h-[2px] bg-brand-wood/10 -z-0"></div>
+
+                <!-- Step 1 -->
+                <div class="relative z-10 flex flex-col items-center text-center group">
+                    <div class="w-24 h-24 bg-white rounded-full flex items-center justify-center shadow-lg border border-brand-wood/5 mb-6 group-hover:-translate-y-2 transition-transform duration-300">
+                        <svg class="w-10 h-10 text-brand-leaf" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 002-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-brand-wood mb-2">1. Lựa Chọn</h3>
+                    <p class="text-brand-wood/70 text-sm leading-relaxed px-4">
+                        Chọn mùi hương tinh dầu chữa lành và màu sắc thiệp cassette phản chiếu đúng tâm trạng của bạn.
+                    </p>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="relative z-10 flex flex-col items-center text-center group">
+                    <div class="w-24 h-24 bg-brand-accent rounded-full flex items-center justify-center shadow-lg shadow-brand-accent/30 mb-6 group-hover:-translate-y-2 transition-transform duration-300 text-white">
+                        <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-brand-wood mb-2">2. Ghi Âm</h3>
+                    <p class="text-brand-wood/70 text-sm leading-relaxed px-4">
+                        Nhận hàng và tự tay ghi âm trực tiếp những lời nhắn nhủ, tự sự chân thành nhất của bạn lên chiếc thiệp.
+                    </p>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="relative z-10 flex flex-col items-center text-center group">
+                    <div class="w-24 h-24 bg-white rounded-full flex items-center justify-center shadow-lg border border-brand-wood/5 mb-6 group-hover:-translate-y-2 transition-transform duration-300">
+                        <svg class="w-10 h-10 text-brand-leaf" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-brand-wood mb-2">3. Gửi Trao</h3>
+                    <p class="text-brand-wood/70 text-sm leading-relaxed px-4">
+                        Hoàn thành món quà độc bản. Giữ lại để tự thưởng bản thân hoặc gửi trao tận tay người thương yêu.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Testimonials -->
+    <section id="testimonials" class="py-20 bg-white border-t border-brand-wood/5 scroll-mt-20">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="font-serif text-3xl font-bold text-brand-wood">Góc Nhỏ Cảm Nhận</h2>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Đánh giá 1 -->
+                <div class="bg-brand-beige rounded-2xl p-6 shadow-sm relative">
+                    <svg class="absolute top-4 right-4 w-8 h-8 text-brand-wood/10" fill="currentColor" viewBox="0 0 24 24"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"></path></svg>
+                    <div class="flex items-center mb-4">
+                        <div class="w-10 h-10 rounded-full bg-brand-leaf/20 flex items-center justify-center font-bold text-brand-wood mr-3">H</div>
+                        <div>
+                            <p class="font-semibold text-brand-wood text-sm">Hương Trà</p>
+                            <p class="text-xs text-brand-wood/60">Khách hàng Pre-order</p>
+                        </div>
+                    </div>
+                    <p class="text-brand-wood/80 text-sm italic font-light">"Mùi Gỗ Ấm thơm rất chịu, không bị gắt. Bất ngờ nhất là chiếc thiệp ghi âm, lúc bạn trai mình mở ra nghe trộm giọng mình ổng cười tít mắt. Dự án sinh viên mà chỉn chu lắm!"</p>
+                </div>
+                
+                <!-- Đánh giá 2 -->
+                <div class="bg-brand-beige rounded-2xl p-6 shadow-sm relative">
+                    <svg class="absolute top-4 right-4 w-8 h-8 text-brand-wood/10" fill="currentColor" viewBox="0 0 24 24"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"></path></svg>
+                    <div class="flex items-center mb-4">
+                        <div class="w-10 h-10 rounded-full bg-brand-accent/20 flex items-center justify-center font-bold text-brand-wood mr-3">M</div>
+                        <div>
+                            <p class="font-semibold text-brand-wood text-sm">Minh Khang</p>
+                            <p class="text-xs text-brand-wood/60">Sinh viên FPT</p>
+                        </div>
+                    </div>
+                    <p class="text-brand-wood/80 text-sm italic font-light">"Mua về để trên bàn học tự bật nghe mấy câu khích lệ bản thân lúc chạy deadline. Concept hay, hộp quà vintage gói đẹp, ủng hộ nhóm 10 điểm."</p>
+                </div>
+
+                <!-- Đánh giá 3 -->
+                <div class="bg-brand-beige rounded-2xl p-6 shadow-sm relative">
+                    <svg class="absolute top-4 right-4 w-8 h-8 text-brand-wood/10" fill="currentColor" viewBox="0 0 24 24"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"></path></svg>
+                    <div class="flex items-center mb-4">
+                        <div class="w-10 h-10 rounded-full bg-gray-200 flex items-center justify-center font-bold text-brand-wood mr-3">L</div>
+                        <div>
+                            <p class="font-semibold text-brand-wood text-sm">Linh Đan</p>
+                            <p class="text-xs text-brand-wood/60">Khách mua quà sinh nhật</p>
+                        </div>
+                    </div>
+                    <p class="text-brand-wood/80 text-sm italic font-light">"Thiệp màu Trắng Sứ cầm trên tay xinh lắm. Ghi âm bằng điện thoại rồi ép vào loa cũng rõ ràng. Món quà ý nghĩa thay cho ngàn lời nói."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6.5 Thư Viện Ảnh Trượt (Carousel) -->
+    <section class="py-16 bg-brand-beige border-t border-brand-wood/10 overflow-hidden relative">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-8">
+                <h2 class="font-serif text-2xl md:text-3xl font-bold text-brand-wood">Khoảnh Khắc Cùng Lumina</h2>
+                <p class="mt-2 text-sm text-brand-wood/70">Một vài hình ảnh cận cảnh về quy trình và bao bì chỉn chu của chúng mình.</p>
+            </div>
+
+            <div class="relative max-w-4xl mx-auto overflow-hidden rounded-2xl shadow-lg border-4 border-white bg-white">
+                <div id="carousel-container" class="flex carousel-slide w-[400%]">
+                    <!-- Ảnh 1 -->
+                    <div class="w-1/4 aspect-[16/9] relative">
+                        <img id="moment-img-1" src="https://placehold.co/1200x675/eaddcf/4a3b32?text=Khoa%CC%81nh+Kha%CC%81c+Lumina+1" alt="Khoảnh khắc Lumina 1" class="w-full h-full object-cover">
+                        <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/60 to-transparent p-4 text-white">
+                            <p class="text-sm font-medium">Bao bì hộp Kraft đóng gói thủ công mộc mạc và thân thiện môi trường</p>
+                        </div>
+                    </div>
+                    <!-- Ảnh 2 -->
+                    <div class="w-1/4 aspect-[16/9] relative">
+                        <img id="moment-img-2" src="https://placehold.co/1200x675/e3e7df/4a3b32?text=Khoa%CC%81nh+Kha%CC%81c+Lumina+2" alt="Khoảnh khắc Lumina 2" class="w-full h-full object-cover">
+                        <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/60 to-transparent p-4 text-white">
+                            <p class="text-sm font-medium">Ánh sáng ấm áp từ sáp đậu nành thiên nhiên, an toàn khi sử dụng</p>
+                        </div>
+                    </div>
+                    <!-- Ảnh 3 -->
+                    <div class="w-1/4 aspect-[16/9] relative">
+                        <img id="moment-img-3" src="https://placehold.co/1200x675/f3e8eb/4a3b32?text=Khoa%CC%81nh+Kha%CC%81c+Lumina+3" alt="Khoảnh khắc Lumina 3" class="w-full h-full object-cover">
+                        <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/60 to-transparent p-4 text-white">
+                            <p class="text-sm font-medium">Thiệp cassette nhỏ gọn, sắc nét từng chi tiết giúp lưu trữ trọn vẹn giọng nói</p>
+                        </div>
+                    </div>
+                    <!-- Ảnh 4 -->
+                    <div class="w-1/4 aspect-[16/9] relative">
+                        <img id="moment-img-4" src="https://placehold.co/1200x675/f9f1e6/4a3b32?text=Khoa%CC%81nh+Kha%CC%81c+Lumina+4" alt="Khoảnh khắc Lumina 4" class="w-full h-full object-cover">
+                        <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/60 to-transparent p-4 text-white">
+                            <p class="text-sm font-medium">Xoa dịu tâm hồn mệt mỏi sau những ngày dài học tập và làm việc căng thẳng</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Nút chuyển Slide Trái / Phải -->
+                <button id="prev-slide" class="absolute left-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/80 hover:bg-white text-brand-wood flex items-center justify-center shadow-md z-20">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"></path></svg>
+                </button>
+                <button id="next-slide" class="absolute right-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/80 hover:bg-white text-brand-wood flex items-center justify-center shadow-md z-20">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path></svg>
+                </button>
+                
+                <!-- Chỉ báo trượt bằng chấm nhỏ -->
+                <div class="absolute bottom-16 inset-x-0 flex justify-center space-x-2 z-20">
+                    <span class="carousel-dot h-2 rounded-full transition-all duration-300 cursor-pointer bg-brand-accent w-4" onclick="goToSlide(0)"></span>
+                    <span class="carousel-dot w-2 h-2 rounded-full bg-white/50 transition-all duration-300 cursor-pointer" onclick="goToSlide(1)"></span>
+                    <span class="carousel-dot w-2 h-2 rounded-full bg-white/50 transition-all duration-300 cursor-pointer" onclick="goToSlide(2)"></span>
+                    <span class="carousel-dot w-2 h-2 rounded-full bg-white/50 transition-all duration-300 cursor-pointer" onclick="goToSlide(3)"></span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. Footer -->
+    <footer class="bg-brand-wood text-white/80 pt-16 pb-8 border-t-4 border-brand-accent">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-10 mb-12 items-start">
+                
+                <!-- Cột 1 -->
+                <div class="md:col-span-4 space-y-4">
+                    <span class="font-serif text-2xl sm:text-3xl font-semibold tracking-wide text-white block">
+                        Lumina Sensory<span class="text-brand-accent">.</span>
+                    </span>
+                    <p class="text-sm font-light leading-relaxed max-w-sm">
+                        Dự án Trải nghiệm Khởi nghiệp Sinh viên FPT University.<br>
+                        Nơi những giọt hương mộc mạc và thanh âm thân thương hòa làm một để ôm ấp tâm hồn bạn.
+                    </p>
+                    <div class="flex space-x-4 pt-2">
+                        <a href="https://www.facebook.com/share/1E1eN4rhkr/?mibextid=wwXIfr" target="_blank" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-brand-accent transition-colors duration-300" title="Fanpage Facebook">
+                            <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v3.385z"></path>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Cột 2 -->
+                <div class="md:col-span-3 space-y-4">
+                    <h4 class="text-white text-lg font-semibold border-b border-white/10 pb-2">Đường dẫn nhanh</h4>
+                    <ul class="space-y-3 text-sm font-light">
+                        <li><a href="#story" class="hover:text-brand-accent transition duration-200 flex items-center"><span class="w-1.5 h-1.5 rounded-full bg-brand-accent mr-2"></span>Về Lumina</a></li>
+                        <li><a href="#collection" class="hover:text-brand-accent transition duration-200 flex items-center"><span class="w-1.5 h-1.5 rounded-full bg-brand-accent mr-2"></span>Bộ sưu tập & Bảng giá</a></li>
+                        <li><a href="#how-it-works" class="hover:text-brand-accent transition duration-200 flex items-center"><span class="w-1.5 h-1.5 rounded-full bg-brand-accent mr-2"></span>Cách hoạt động</a></li>
+                        <li><a href="#testimonials" class="hover:text-brand-accent transition duration-200 flex items-center"><span class="w-1.5 h-1.5 rounded-full bg-brand-accent mr-2"></span>Góc chia sẻ</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Cột 3 -->
+                <div class="md:col-span-5 space-y-4">
+                    <h4 class="text-white text-lg font-semibold border-b border-white/10 pb-2">Cam Kết Từ Chúng Mình</h4>
+                    <p class="text-sm font-light leading-relaxed">
+                        Lumina Sensory là dự án khởi nghiệp từ giảng đường với mong muốn trao đi giá trị thực thụ. Chúng mình cam kết vững chắc về chất lượng:
+                    </p>
+                    <ul class="space-y-2.5 text-sm font-light">
+                        <li class="flex items-center">
+                            <svg class="h-4 w-4 text-brand-accent mr-2 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            <span>100% Sáp nến đậu nành và tinh dầu thiên nhiên an toàn</span>
+                        </li>
+                        <li class="flex items-center">
+                            <svg class="h-4 w-4 text-brand-accent mr-2 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            <span>Công nghệ thẻ ghi âm cassette bền bỉ, lưu giữ giọng nói nhiều năm</span>
+                        </li>
+                        <li class="flex items-center">
+                            <svg class="h-4 w-4 text-brand-accent mr-2 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            <span>Đóng gói hộp quà thủ công tinh tế, chu đáo và thân thiện môi trường</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Khối thông tin liên hệ -->
+            <div class="border-t border-white/10 pt-10 pb-6 grid grid-cols-1 md:grid-cols-3 gap-6 text-sm font-light text-white/80">
+                <div class="flex items-center space-x-3 bg-white/5 p-4 rounded-xl">
+                    <div class="w-10 h-10 rounded-lg bg-brand-accent/20 flex items-center justify-center text-brand-accent flex-shrink-0">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.94.725l.548 2.2a1 1 0 01-.321.988l-1.305.98a10.582 10.582 0 004.872 4.872l.98-1.305a1 1 0 01.988-.321l2.2.548a1 1 0 01.725.94V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
+                    </div>
+                    <div>
+                        <p class="text-xs text-white/40 uppercase tracking-wider font-semibold">Hotline hỗ trợ</p>
+                        <span class="text-base font-medium text-white">0987.654.321</span>
+                    </div>
+                </div>
+
+                <div class="flex items-center space-x-3 bg-white/5 p-4 rounded-xl">
+                    <div class="w-10 h-10 rounded-lg bg-brand-accent/20 flex items-center justify-center text-brand-accent flex-shrink-0">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                    </div>
+                    <div>
+                        <p class="text-xs text-white/40 uppercase tracking-wider font-semibold">Email liên hệ</p>
+                        <a href="mailto:luminasensory397@gmail.com" class="hover:text-brand-accent transition text-base font-medium text-white">luminasensory397@gmail.com</a>
+                    </div>
+                </div>
+
+                <div class="flex items-center space-x-3 bg-white/5 p-4 rounded-xl">
+                    <div class="w-10 h-10 rounded-lg bg-brand-accent/20 flex items-center justify-center text-brand-accent flex-shrink-0">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                    </div>
+                    <div>
+                        <p class="text-xs text-white/40 uppercase tracking-wider font-semibold">Địa điểm sản xuất</p>
+                        <p class="text-sm font-medium text-white">Đại học FPT, Khu CNC Hòa Lạc, Hà Nội</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center text-xs text-white/40 border-t border-white/10 pt-6 mt-6">
+                &copy; 2026 Lumina Sensory. Dự án môn học Trải nghiệm Khởi nghiệp. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Tập lệnh Script thuần vận hành chuyển động -->
+    <script>
+        // 1. Mobile Menu Toggle
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.add('hidden');
+            });
+        });
+
+        // 2. Gallery Carousel
+        let galleryIndex = 0;
+        const totalGallerySlides = 4;
+        const galleryContainer = document.getElementById('carousel-container');
+        const galleryDots = document.querySelectorAll('.carousel-dot');
+
+        function updateGallery() {
+            galleryContainer.style.transform = `translateX(-${galleryIndex * 25}%)`;
+            galleryDots.forEach((dot, index) => {
+                if (index === galleryIndex) {
+                    dot.classList.add('bg-brand-accent', 'w-4');
+                    dot.classList.remove('bg-white/50', 'w-2');
+                } else {
+                    dot.classList.remove('bg-brand-accent', 'w-4');
+                    dot.classList.add('bg-white/50', 'w-2');
+                }
+            });
+        }
+
+        function goToSlide(index) {
+            galleryIndex = index;
+            updateGallery();
+        }
+
+        document.getElementById('next-slide').addEventListener('click', () => {
+            galleryIndex = (galleryIndex + 1) % totalGallerySlides;
+            updateGallery();
+        });
+
+        document.getElementById('prev-slide').addEventListener('click', () => {
+            galleryIndex = (galleryIndex - 1 + totalGallerySlides) % totalGallerySlides;
+            updateGallery();
+        });
+
+        // 3. Hero Carousel
+        let heroIndex = 0;
+        const totalHeroSlides = 4;
+        const heroContainer = document.getElementById('hero-carousel');
+        const heroDots = document.querySelectorAll('.hero-dot');
+
+        function updateHeroCarousel() {
+            heroContainer.style.transform = `translateX(-${heroIndex * 25}%)`;
+            heroDots.forEach((dot, index) => {
+                if (index === heroIndex) {
+                    dot.classList.add('bg-brand-accent', 'w-3');
+                    dot.classList.remove('bg-white/50', 'w-1.5');
+                } else {
+                    dot.classList.remove('bg-brand-accent', 'w-3');
+                    dot.classList.add('bg-white/50', 'w-1.5');
+                }
+            });
+        }
+
+        function goToHeroSlide(index) {
+            heroIndex = index;
+            updateHeroCarousel();
+        }
+
+        document.getElementById('hero-next').addEventListener('click', () => {
+            heroIndex = (heroIndex + 1) % totalHeroSlides;
+            updateHeroCarousel();
+        });
+
+        document.getElementById('hero-prev').addEventListener('click', () => {
+            heroIndex = (heroIndex - 1 + totalHeroSlides) % totalHeroSlides;
+            updateHeroCarousel();
+        });
+
+        // Tự động chạy Hero slide sau 5 giây
+        setInterval(() => {
+            heroIndex = (heroIndex + 1) % totalHeroSlides;
+            updateHeroCarousel();
+        }, 5000);
+
+        // Khởi chạy ban đầu
+        updateGallery();
+        updateHeroCarousel();
+
+        // Hiệu ứng đổ bóng thanh menu khi cuộn
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 40) {
+                nav.classList.add('shadow-lg', 'border-brand-wood/20');
+                nav.classList.remove('shadow-none');
+            } else {
+                nav.classList.remove('shadow-lg', 'border-brand-wood/20');
+                nav.classList.add('shadow-none');
+            }
+        });
+    </script>
+</body>
+</html>
